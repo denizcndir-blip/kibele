@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibele · KOBİ'nizin yeşil yatırım desteği, günler içinde</title>
+<meta name="description" content="Kibele, KOBİ'lerin yeşil yatırım destek ve kredi dosyalarını yapay zekâ ve uzman kadın ekibiyle hazırlar. Sabit ücret, desteğinizden pay yok.">
+<style>
+:root{
+  --bg:#F7F9F0; --card:#FFFFFF; --ink:#1F2A1A; --mut:#56634C; --line:#DDE6CF;
+  --pis:#93C572; --pis2:#C9E3B2; --pis3:#EAF4DF; --deep:#3E5C2B; --rose:#B8325E; --roseb:#FBE7EE;
+  --warn:#FFF3C4; --warni:#5E4800;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+#res,#formSec{scroll-margin-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--deep)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0;color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.kicker{font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);margin:0 0 10px}
+.lead{color:var(--mut);font-size:1.1rem;max-width:60ch}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(247,249,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.35rem Georgia,serif;color:var(--ink);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#B7DB94,var(--pis) 60%,var(--deep));display:inline-block}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--ink);font-weight:500}
+@media(max-width:760px){nav ul{display:none}}
+.btn{display:inline-block;font:inherit;font-weight:700;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;text-decoration:none;border:2px solid var(--ink)}
+.btn.pri{background:var(--pis);color:var(--ink);border-color:var(--pis)}
+.btn.pri:hover{background:#86B964}
+.btn.sec{background:transparent;color:var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+/* hero */
+.hero{padding:72px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--pis2) 60%)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(62,92,43,.08)}
+.hero-card h3{font-size:1.05rem;margin-bottom:12px}
+.mini{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.mini:first-of-type{border-top:0}
+.tag{font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 10px}
+.tag.ok{background:var(--pis3);color:var(--deep)}.tag.mb{background:#FFF0CF;color:#7A4E00}.tag.no{background:#EEF0EA;color:var(--mut)}
+.trust{margin-top:22px;color:var(--mut);font-size:.92rem}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat b{display:block;font:700 2rem Georgia,serif;color:var(--deep)}
+.stat span{color:var(--mut)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--pis);font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{margin:0;color:var(--mut)}
+/* demo */
+.demo{background:var(--pis3)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.form{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.hint{display:block;font-weight:400;color:var(--mut);font-size:.82rem}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:220px;line-height:1.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.err{color:var(--rose);font-weight:600;min-height:1.2em;margin:10px 0 0}
+.notice{background:var(--warn);color:var(--warni);border-radius:10px;padding:10px 12px;font-size:.88rem;margin:14px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tab{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:40px}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prog{display:grid;grid-template-columns:6px 1fr;gap:0 14px;border-top:1px solid var(--line);padding:14px 0}
+.prog:first-child{border-top:0}
+.bar{border-radius:3px}.ok .bar{background:var(--pis)}.mb .bar{background:#E0A93B}.no .bar{background:#C7CDBF}
+.prog h4{margin:0;font-size:1rem}
+.prog p{margin:4px 0;color:var(--mut);font-size:.93rem}
+.save{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+@media(max-width:640px){.save{grid-template-columns:1fr}}
+.m{background:var(--pis3);border-radius:12px;padding:12px 14px}
+.m b{display:block;font:700 1.3rem Georgia,serif;color:var(--deep)}
+.m span{font-size:.85rem;color:var(--mut)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-weight:400}
+.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.flag{display:flex;gap:10px;align-items:flex-start;background:var(--roseb);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.93rem}
+.flag b{color:var(--rose)}
+.hide{display:none}
+h3.sub{font-size:1.1rem;margin:18px 0 6px}
+/* compare */
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:24px}
+th,td{text-align:left;padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}
+th{background:var(--pis3);font-size:.9rem}
+td:last-child{font-weight:600;color:var(--deep)}
+/* team */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.quote{background:var(--card);border-left:6px solid var(--pis);border-radius:12px;padding:20px 22px;font-family:Georgia,serif;font-size:1.15rem}
+.quote small{display:block;font:500 .85rem system-ui,sans-serif;color:var(--mut);margin-top:10px}
+.ph{background:var(--warn);color:var(--warni);border-radius:4px;padding:0 5px;font-weight:600}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:760px){.cards3{grid-template-columns:1fr}}
+/* contact */
+.contact{background:var(--ink);color:#EEF4E6;border-radius:24px;padding:40px;text-align:center}
+.contact h2{color:#fff}
+.contact p{color:#C8D3BD}
+footer{padding:28px 0 40px;color:var(--mut);font-size:.88rem}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.price.hl{border:2px solid var(--pis);box-shadow:0 10px 30px rgba(62,92,43,.10)}
+.price h3{font-size:1.15rem}
+.price .amt{font:700 2rem Georgia,serif;color:var(--deep)}
+.price ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}
+.sec4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+@media(max-width:760px){.sec4{grid-template-columns:1fr}}
+.sec4 .stat h3{font-size:1.05rem;margin-bottom:6px}
+.sec4 .stat p{margin:0;color:var(--mut)}
+.join{background:var(--roseb)}
+.join .kicker{color:var(--rose)}
+.chk{list-style:none;padding:0;margin:18px 0 0}
+.chk li{padding:8px 0 8px 30px;position:relative}
+.chk li:before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;border-radius:50%;background:var(--rose)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.contact .panel{color:var(--ink);text-align:left;max-width:640px;margin:24px auto 0}
+.contact .panel label{color:var(--ink)}
+.ok-msg{color:var(--deep);font-weight:600;min-height:1.2em;margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<nav aria-label="Ana menü">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Kibele</a>
+    <ul>
+      <li><a href="#nasil">Nasıl çalışır</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#fark">Neden Kibele</a></li>
+      <li><a href="#fiyat">Ücret</a></li>
+      <li><a href="#katil">Ekibe katıl</a></li>
+    </ul>
+    <a class="btn pri" href="#demo">Ücretsiz ön tarama</a>
+  </div>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">KOBİ'ler için yeşil finansman</p>
+      <h1>Yeşil yatırım desteğinizi <em>günler içinde</em> hazırlıyoruz.</h1>
+      <p class="lead">Güneş paneli, enerji verimliliği ya da makine yenileme… Kibele uygun destek ve kredileri bulur, yapay zekâyla başvuru dosyanızı hazırlar, uzman ekibimiz kontrol eder. Ücretimiz baştan belli, desteğinizden pay almayız.</p>
+      <div class="cta">
+        <a class="btn pri" href="#demo">2 dakikada ön tarama yap</a>
+        <a class="btn sec" href="#nasil">Nasıl çalışır?</a>
+      </div>
+      <p class="trust">Ankara · SHE by Driventure programı · Takım ShEco</p>
+    </div>
+    <div class="hero-card" aria-label="Örnek tarama sonucu">
+      <h3>Örnek sonuç: 40 kişilik metal atölyesi</h3>
+      <div class="mini"><span>KOSGEB Yeşil Sanayi</span><span class="tag ok">Uygun görünüyor</span></div>
+      <div class="mini"><span>EBRD GEFF III yeşil kredi</span><span class="tag ok">Uygun görünüyor</span></div>
+      <div class="mini"><span>TÜBİTAK 1832</span><span class="tag no">Uygun görünmüyor</span></div>
+      <div class="mini"><span>Eksik belge</span><strong>3 / 6</strong></div>
+      <div class="mini"><span>Tahmini yıllık tasarruf</span><strong>840 bin – 1,7 mn TL</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- SORUN -->
+<section style="padding-top:24px">
+  <div class="wrap">
+    <p class="kicker">Sorun</p>
+    <h2>Para var, ama dosyayı hazırlayacak kimse yok.</h2>
+    <p class="lead">Yeşil dönüşüm için destek ve kredi programları açık. Ama işletmeyi en iyi bilen patronun vakti yok, danışmanlar ise desteğin önemli bir kısmını alıyor.</p>
+    <div class="stats">
+      <div class="stat"><b>%15–20</b><span>Başarı primli danışmanların onaylanan destekten aldığı pay (piyasa örnekleri)</span></div>
+      <div class="stat"><b>7 mn TL</b><span>KOSGEB yeşil dönüşüm çağrısında proje başına yayımlanan tavan</span></div>
+      <div class="stat"><b>31 Ocak 2027</b><span>KOSGEB çağrısında son başvuru tarihi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NASIL -->
+<section id="nasil">
+  <div class="wrap">
+    <p class="kicker">Nasıl çalışır</p>
+    <h2>Üç adımda başvuruya hazır dosya</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Bilgilerinizi girin</h3><p>Sektör, çalışan sayısı, aylık enerji gideri ve planladığınız yatırım. İki dakika sürer.</p></div>
+      <div class="step"><div class="n">2</div><h3>Yapay zekâ hazırlar</h3><p>Uygun destekleri eşleştirir, tasarrufu hesaplar, başvuru metninin taslağını yazar, eksik ve tutarsız belgeleri işaretler.</p></div>
+      <div class="step"><div class="n">3</div><h3>Uzmanımız tamamlar</h3><p>Eğitimli uzman ekibimiz her dosyayı kontrol eder, sizinle tamamlar. Onaydan sonra tasarrufu da takip ederiz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="demo">
+  <div class="wrap">
+    <p class="kicker">Canlı demo</p>
+    <h2>Yeşil Uygunluk Tarayıcısı</h2>
+    <p class="lead">İşletmenizin bilgilerini girin; uygun programları, tahmini tasarrufu, eksik belgeleri ve başvuru özetinin taslağını görün. Bilgileriniz hiçbir yere gönderilmez.</p>
+
+    <div class="panel" id="formSec">
+      <div class="form">
+        <div><label for="firma">İşletme adı<span class="hint">İsteğe bağlı</span></label><input id="firma" placeholder="Örn. Yılmaz Metal"></div>
+        <div><label for="sektor">Sektör</label>
+          <select id="sektor"><option value="metal">Metal ve makine imalatı</option><option value="otomotiv">Otomotiv yan sanayi</option><option value="gida">Gıda ve tarım işleme</option><option value="tekstil">Tekstil ve konfeksiyon</option><option value="plastik">Plastik ve kimya</option><option value="diger">Diğer imalat</option><option value="hizmet">Ticaret ve hizmet</option></select></div>
+        <div><label for="calisan">Çalışan sayısı</label><input id="calisan" type="number" min="1" inputmode="numeric" placeholder="Örn. 40"></div>
+        <div><label for="fatura">Aylık elektrik faturası (TL)<span class="hint">Son 12 ayın ortalaması</span></label><input id="fatura" type="number" min="1" inputmode="numeric" placeholder="Örn. 350000"></div>
+        <div><label for="yat">Planladığınız yatırım</label>
+          <select id="yat"><option value="ges">Güneş enerjisi (GES)</option><option value="ver">Enerji verimliliği (motor, yalıtım, ısı geri kazanımı)</option><option value="mak">Makine yenileme</option><option value="arge">Yeni yeşil teknoloji / Ar-Ge</option><option value="bil">Henüz bilmiyorum</option></select></div>
+        <div><label for="tutar">Tahmini yatırım tutarı (milyon TL)</label><input id="tutar" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Örn. 4"></div>
+        <div><label for="musteri">Satış yaptığınız müşteri</label>
+          <select id="musteri"><option value="yok">Yurt içi, özel bir talep yok</option><option value="oem">Otomotiv ana sanayi tedarikçisi</option><option value="ab">AB'ye ihracat</option></select></div>
+        <div><label for="borc">Vergi ya da SGK borcu</label>
+          <select id="borc"><option value="yok">Yok</option><option value="var">Var</option><option value="bil">Bilmiyorum</option></select></div>
+        <div><label for="teklif">Elinizdeki teklif tutarı (milyon TL)<span class="hint">İsteğe bağlı, tutarlılık kontrolü için</span></label><input id="teklif" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        <div><label for="fattarih">En eski fatura tarihi<span class="hint">İsteğe bağlı</span></label><input id="fattarih" type="month"></div>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="row"><button class="btn pri" id="go" type="button">Taramayı başlat</button><button class="btn sec" id="ornek" type="button">Örnek işletmeyi doldur</button></div>
+      <p class="notice"><b>Ön tarama.</b> Başvuru garantisi değildir. Uygunluk kuralları resmî çağrı metinlerinden doğrulanmaktadır.</p>
+    </div>
+
+    <div class="panel hide" id="res" aria-live="polite">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-t="t1">Programlar</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="t2">Tasarruf</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="t3">Belgeler ve kontroller</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="t4">Başvuru özeti taslağı</button>
+      </div>
+      <div id="t1" class="tp"></div>
+      <div id="t2" class="tp hide"></div>
+      <div id="t3" class="tp hide"></div>
+      <div id="t4" class="tp hide">
+        <h3 class="sub">Başvuru özeti taslağı</h3>
+        <p class="hint" style="font-size:.9rem">Taslak, girdiğiniz bilgilerden otomatik oluşturuldu. Uzmanımız sizinle birlikte düzenler. Metni buradan değiştirebilirsiniz.</p>
+        <textarea id="taslak" aria-label="Başvuru özeti taslağı"></textarea>
+        <div class="row"><button class="btn sec" id="kopya" type="button">Metni kopyala</button><span id="kopyaok" class="hint" style="align-self:center"></span></div>
+      </div>
+      <div class="row" style="border-top:1px solid var(--line);padding-top:16px;margin-top:18px">
+        <a class="btn pri" href="#iletisim" onclick="document.getElementById('cnot').value=document.getElementById('taslak').value?'Ön tarama sonucum üzerinden dosya başlatmak istiyorum.':''">Dosyamı başlatın</a>
+        <button class="btn sec" id="degis" type="button">Bilgileri değiştir</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FARK -->
+<section id="fark">
+  <div class="wrap">
+    <p class="kicker">Neden Kibele</p>
+    <h2>Danışmandan farkımız</h2>
+    <table>
+      <thead><tr><th></th><th>Klasik danışman</th><th>Kibele</th></tr></thead>
+      <tbody>
+        <tr><td>Ücret</td><td>Onaylanan desteğin %15–20'si</td><td>Baştan belli, sabit ücret. Desteğinizden pay almayız</td></tr>
+        <tr><td>Hız</td><td>Dosya elle, haftalar içinde hazırlanır</td><td>Yapay zekâ taslağı dakikalar içinde çıkarır, uzman günler içinde tamamlar</td></tr>
+        <tr><td>Kontrol</td><td>Hatalar başvurudan sonra fark edilir</td><td>Bütçe, teklif ve belge tutarsızlıkları baştan işaretlenir</td></tr>
+        <tr><td>Teknik derinlik</td><td>Evrak odaklı</td><td>Enerji tasarrufu ve karbon etkisi hesaplanır</td></tr>
+        <tr><td>Onaydan sonra</td><td>Dosya teslim edilir, iş biter</td><td>Ara raporlar ve tasarruf takibi devam eder</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FIYAT -->
+<section id="fiyat" style="padding-top:16px">
+  <div class="wrap">
+    <p class="kicker">Ücret</p>
+    <h2>Baştan belli, desteğinizden bağımsız</h2>
+    <p class="lead">Ön tarama ücretsiz. Dosya ücreti yatırımın büyüklüğüne göre sabittir ve sözleşmede yazar. Onaylanan destekten yüzde almayız.</p>
+    <div class="cards3">
+      <div class="price"><h3>Küçük proje</h3><span class="hint">Yatırım 2 milyon TL'ye kadar</span><div class="amt">30.000 TL</div><ul><li>Program eşleştirme</li><li>Başvuru dosyası ve belge kontrolü</li><li>Bir revizyon turu</li></ul></div>
+      <div class="price hl"><h3>Orta proje</h3><span class="hint">Yatırım 2–5 milyon TL</span><div class="amt">50.000 TL</div><ul><li>Küçük projedeki her şey</li><li>Tasarruf ve karbon hesabı</li><li>Kredi için banka dosyası</li></ul></div>
+      <div class="price"><h3>Büyük proje</h3><span class="hint">Yatırım 5 milyon TL üzeri</span><div class="amt">75.000 TL</div><ul><li>Orta projedeki her şey</li><li>Birden fazla programa başvuru</li><li>12 ay tasarruf takibi</li></ul></div>
+    </div>
+    <p class="notice">Örnek karşılaştırma: 4 milyon TL'lik bir projede %15 başarı primi 600.000 TL eder. Kibele'de aynı dosya 50.000 TL. <span class="ph">Fiyatlar pilot dönemi için taslaktır.</span></p>
+  </div>
+</section>
+
+<!-- GUVENLIK -->
+<section style="padding-top:16px">
+  <div class="wrap">
+    <p class="kicker">Verileriniz</p>
+    <h2>Bilgileriniz işletmenizde kalır</h2>
+    <div class="sec4">
+      <div class="stat"><h3>Gizlilik sözleşmesi</h3><p>Çalışmaya başlamadan önce her işletmeyle gizlilik sözleşmesi imzalarız. Uzman ekibimizin her üyesi de bu sözleşmeye bağlıdır.</p></div>
+      <div class="stat"><h3>KVKK'ya uygun işleme</h3><p>Faturalarınız ve belgeleriniz yalnızca başvurunuz için kullanılır, üçüncü kişilerle paylaşılmaz ve iş bitince talebiniz üzerine silinir.</p></div>
+      <div class="stat"><h3>Demo cihazınızda çalışır</h3><p>Bu sayfadaki ön tarama tamamen tarayıcınızda çalışır. Girdiğiniz bilgiler hiçbir sunucuya gönderilmez.</p></div>
+      <div class="stat"><h3>Son karar sizde</h3><p>Hiçbir başvuru sizin onayınız olmadan gönderilmez. Dosyanın her sayfasını görür, onaylarsınız.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EKIP -->
+<section id="ekip" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Uzman ekibimiz</p>
+      <h2>Yapay zekâ hızlandırır, son karar insanda.</h2>
+      <p class="lead">Dosyalarınızı, iş hayatına ara vermiş, muhasebe, finans ve idari işlerde deneyimli kadınlardan kurulu uzman ekibimiz kontrol eder. Biz onları yeşil finansmanda eğitiyoruz; siz deneyimli bir ekiple çalışıyorsunuz.</p>
+      <p style="color:var(--mut)">Her dosya, hem bir KOBİ'nin yeşil yatırımı hem de bir kadının işe dönüşü demek.</p>
+    </div>
+    <div class="quote">"15 yıl muhasebe şefliği yaptım, çocuklarım için ara verdim. Deneyimim boşa gitmedi, sadece yeni bir alana taşındı."<small>Ayşe, 46 · temsili hikâye, yerine gerçek bir hikâye gelecek</small></div>
+  </div>
+</section>
+
+<!-- KATIL -->
+<section id="katil" class="join">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Ekibimize katılın</p>
+      <h2>İş hayatına ara verdiyseniz, deneyiminiz hâlâ değerli.</h2>
+      <p class="lead">Kibele, iş hayatına ara vermiş kadınları yeşil finansman uzmanı olarak yetiştirir ve kendi ekibinde istihdam eder. Kapıya kadar götürmüyoruz, kapıyı biz açıyoruz.</p>
+      <ul class="chk">
+        <li>Daha önce muhasebe, finans, satın alma ya da idari işlerde çalıştınız</li>
+        <li>Bir yıl ya da daha uzun süre iş hayatına ara verdiniz</li>
+        <li>Yeşil yatırım ve destek programlarında uzmanlaşmak istiyorsunuz</li>
+      </ul>
+      <p style="margin-top:18px">Ücretsiz eğitim, ardından sabit maaş ve dosya primiyle ekibimizde çalışma. Esnek ve uzaktan çalışma imkânı.</p>
+      <a class="btn pri" href="#iletisim" data-rol="aday" style="background:var(--rose);border-color:var(--rose);color:#fff">Ön başvuru yap</a>
+    </div>
+    <div class="quote" style="border-left-color:var(--rose)">"Anadolu'nun gücü, yeşil geleceğin emeği."<small>Kibele · Kadının ve toprağın yeniden doğuşu</small></div>
+  </div>
+</section>
+
+<!-- SAHADAN -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Sahadan</p>
+    <h2>KOBİ'lerle konuşuyoruz</h2>
+    <div class="cards3">
+      <div class="stat"><b><span class="ph">[X]</span> KOBİ</b><span>ile görüştük (OSTİM, ASO, Korkuteli)</span></div>
+      <div class="stat"><b><span class="ph">[Y]</span> / <span class="ph">[X]</span></b><span>son başvurusunu kendisi hazırladı ya da hiç başvurmadı</span></div>
+      <div class="stat"><b><span class="ph">[Z]</span> kadın</b><span>uzman adayıyla görüştük</span></div>
+    </div>
+    <div class="quote" style="margin-top:20px">"<span class="ph">[Görüşmeden izinli alıntı]</span>"<small>Bir KOBİ sahibi, <span class="ph">[sektör]</span></small></div>
+  </div>
+</section>
+
+<!-- ILETISIM -->
+<section id="iletisim">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Bize ulaşın</h2>
+      <p>İşletmeniz için ücretsiz ön görüşme isteyin ya da uzman ekibimize ön başvuru yapın. İki iş günü içinde dönüyoruz.</p>
+      <form class="panel" id="cform" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Kimsiniz">
+          <button type="button" class="tab" role="radio" aria-selected="true" aria-checked="true" data-r="kobi">KOBİ'yim</button>
+          <button type="button" class="tab" role="radio" aria-selected="false" aria-checked="false" data-r="aday">Uzman adayıyım</button>
+        </div>
+        <div class="form">
+          <div><label for="cad">Ad soyad</label><input id="cad" autocomplete="name"></div>
+          <div><label for="ctel">Telefon</label><input id="ctel" type="tel" autocomplete="tel"></div>
+          <div><label for="cmail">E-posta</label><input id="cmail" type="email" autocomplete="email"></div>
+          <div id="cfirmaw"><label for="cfirma">İşletme ve şehir</label><input id="cfirma" placeholder="Örn. Yılmaz Metal, Ankara"></div>
+        </div>
+        <div style="margin-top:14px"><label for="cnot" id="cnotl">Planladığınız yatırım</label><textarea id="cnot" style="min-height:90px"></textarea></div>
+        <label class="ck" style="border:0"><input type="checkbox" id="ckvkk"><span>Bilgilerimin yalnızca bu talep için kullanılmasını kabul ediyorum (KVKK).</span></label>
+        <p class="err" id="cerr" role="alert"></p>
+        <button class="btn pri" type="submit">Gönder</button>
+        <p class="ok-msg" id="cok" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Kibele</b> · Kadının ve toprağın yeniden doğuşu · Ankara</p>
+    <p>Kaynak notu: KOSGEB çağrısının proje başına 7 milyon TL tavanı ve 31 Ocak 2027 son başvuru tarihi basında yayımlanan bilgidir. Danışman ücret oranları firmaların kendi sitelerindeki örneklerdir. Tasarruf hesapları örnek varsayımlara dayanır.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var fmt=function(n){return Math.round(n).toLocaleString("tr-TR")};
+var mn=function(n){return n.toLocaleString("tr-TR",{maximumFractionDigits:1})};
+var SAVE={ges:[0.20,0.40],ver:[0.10,0.25],mak:[0.05,0.15]};
+var LAB={ges:"güneş enerjisi santrali (GES)",ver:"enerji verimliliği",mak:"makine yenileme",arge:"yeşil teknoloji Ar-Ge",bil:"yeşil dönüşüm"};
+var SEK={metal:"metal ve makine imalatı",otomotiv:"otomotiv yan sanayi",gida:"gıda ve tarım işleme",tekstil:"tekstil ve konfeksiyon",plastik:"plastik ve kimya",diger:"imalat",hizmet:"ticaret ve hizmet"};
+var PRICE=5, EF=0.45;
+var CONTACT="iletisim@kibele.example"; /* gerçek e-posta adresini buraya yazın */
+
+var rol="kobi";
+function setRol(r){rol=r;document.querySelectorAll("[data-r]").forEach(function(b){var on=b.dataset.r===r;b.setAttribute("aria-selected",on);b.setAttribute("aria-checked",on)});
+  $("#cfirmaw").classList.toggle("hide",r==="aday");
+  $("#cnotl").textContent=r==="aday"?"Kısaca iş deneyiminiz ve ne zamandır ara verdiğiniz":"Planladığınız yatırım"}
+document.querySelectorAll("[data-r]").forEach(function(b){b.addEventListener("click",function(){setRol(b.dataset.r)})});
+document.querySelectorAll('a[data-rol="aday"]').forEach(function(a){a.addEventListener("click",function(){setRol("aday")})});
+$("#cform").addEventListener("submit",function(e){e.preventDefault();
+  var ad=$("#cad").value.trim(),tel=$("#ctel").value.trim(),mail=$("#cmail").value.trim();
+  if(!ad||(!tel&&!mail)){$("#cerr").textContent="Adınızı ve telefon ya da e-posta bilginizi girin.";return}
+  if(!$("#ckvkk").checked){$("#cerr").textContent="Devam etmek için KVKK onay kutusunu işaretleyin.";return}
+  $("#cerr").textContent="";
+  var konu=rol==="aday"?"Uzman adayı ön başvurusu":"KOBİ ön görüşme talebi";
+  var govde="Ad soyad: "+ad+"\nTelefon: "+tel+"\nE-posta: "+mail+(rol==="kobi"?"\nİşletme: "+$("#cfirma").value.trim():"")+"\n\n"+$("#cnot").value.trim();
+  window.location.href="mailto:"+CONTACT+"?subject="+encodeURIComponent(konu)+"&body="+encodeURIComponent(govde);
+  $("#cok").textContent="E-posta uygulamanız açıldı. Göndermeyi unutmayın; teşekkürler!"});
+
+function read(){return{firma:$("#firma").value.trim(),sek:$("#sektor").value,cal:parseFloat($("#calisan").value),fat:parseFloat($("#fatura").value),yat:$("#yat").value,tut:parseFloat($("#tutar").value)||0,mus:$("#musteri").value,borc:$("#borc").value,tek:parseFloat($("#teklif").value)||0,ft:$("#fattarih").value}}
+
+function programs(d){
+  var kobi=d.cal<250,san=d.sek!=="hizmet",o=[],s,n;
+  if(!kobi){s="no";n="250 ve üzeri çalışan: KOBİ tanımının dışında kalabilir."}
+  else if(d.borc==="var"){s="no";n="Vergi ya da SGK borcu başvuruyu engelleyebilir."}
+  else if(d.yat==="bil"){s="mb";n="Yatırım türü netleşince değerlendirilebilir."}
+  else if(!san){s="mb";n="Program sanayi odaklı; ticaret ve hizmet kapsama girmeyebilir."}
+  else if(d.borc==="bil"){s="mb";n="Ölçek ve yatırım uyuyor; borç durumunu kontrol edin."}
+  else{s="ok";n="KOBİ ölçeği, sanayi sektörü ve yeşil yatırım türü ilk bakışta uyuyor."}
+  o.push({ad:"KOSGEB Yeşil Sanayi Destek Programı",s:s,n:n,f:"Geri ödemeli destek · proje başına 7 milyon TL'ye kadar · son başvuru 31 Ocak 2027"});
+  if(d.yat==="ges"||d.yat==="ver"){s="ok";n="Yenilenebilir enerji ve enerji verimliliği bu kredi programının odağında."}
+  else if(d.yat==="bil"){s="mb";n="Yatırım türü netleşince değerlendirilebilir."}
+  else{s="mb";n="Enerji verimliliği kazancı belgelenebiliyorsa kapsama girebilir."}
+  if(d.borc==="var"){s="mb";n="Banka değerlendirmesinde borç durumu belirleyici olur. "+n}
+  o.push({ad:"EBRD GEFF III yeşil kredi",s:s,n:n,f:"Anlaşmalı banka ve leasing şirketleri üzerinden"});
+  if(d.yat==="arge"){s="ok";n="Ar-Ge içeren yeşil dönüşüm projeleri çağrının odağında."}
+  else if(d.yat==="mak"||d.yat==="bil"){s="mb";n="Yenilikçi bir süreç içeriyorsa değerlendirilebilir."}
+  else{s="no";n="Standart GES ya da yalıtım kurulumu Ar-Ge projesi sayılmayabilir."}
+  o.push({ad:"TÜBİTAK 1832 Sanayide Yeşil Dönüşüm",s:s,n:n,f:"Ar-Ge destek çağrısı"});
+  return o;
+}
+function saving(d){var r=SAVE[d.yat];if(!r)return null;var y=d.fat*12,k=y/PRICE;return{yil:y,tl:[y*r[0],y*r[1]],kwh:[k*r[0],k*r[1]],co:[k*r[0]*EF/1000,k*r[1]*EF/1000]}}
+
+function docs(d){var l=["Son 12 aya ait elektrik faturaları","Vergi ve SGK borcu yoktur yazıları","Faaliyet belgesi ve KOBİ beyannamesi","Yatırım için en az iki fiyat teklifi"];
+  if(d.yat==="ges")l.push("Çatı kullanım hakkı ve statik uygunluk belgesi");
+  if(d.yat==="ver"||d.yat==="mak")l.push("Enerji etüdü ya da verimlilik hesabı");
+  if(d.yat==="arge")l.push("Proje tanımı, ekip ve bütçe planı");
+  if(d.mus!=="yok")l.push("Müşterinizin karbon ya da enerji verisi talebi (varsa)");return l}
+
+function checks(d){var f=[];
+  if(d.tek>0&&d.tut>0){var fark=Math.abs(d.tek-d.tut)/d.tut;if(fark>0.15)f.push("Teklif tutarı ("+mn(d.tek)+" mn TL) ile planlanan yatırım ("+mn(d.tut)+" mn TL) arasında %"+Math.round(fark*100)+" fark var. Bütçe ve teklifler aynı olmalı.")}
+  if(d.tut>7&&d.yat!=="arge")f.push("Yatırım tutarı KOSGEB'in proje başına 7 milyon TL tavanını aşıyor. Kalan kısım için kredi ya da öz kaynak planlanmalı.");
+  if(d.ft){var t=new Date(d.ft+"-01"),now=new Date(),ay=(now.getFullYear()-t.getFullYear())*12+(now.getMonth()-t.getMonth());if(ay>12)f.push("En eski fatura "+ay+" ay önceye ait. Çoğu başvuruda son 12 ayın faturaları istenir.");if(ay<11)f.push("Fatura geçmişi 12 aydan kısa görünüyor; eksik aylar tamamlanmalı.")}
+  if(d.borc==="bil")f.push("Borç durumu bilinmiyor. e-Devlet üzerinden vergi ve SGK borcu yoktur yazısı alınmalı.");
+  return f}
+
+function draft(d){var s=saving(d),ad=d.firma||"İşletmemiz",sek=SEK[d.sek],y=LAB[d.yat];
+  var t="PROJE ÖZETİ\n\n"+ad+", "+sek+" alanında "+(d.cal||"…")+" çalışanla faaliyet gösteren bir KOBİ'dir. İşletmenin aylık ortalama elektrik gideri yaklaşık "+fmt(d.fat||0)+" TL'dir ve enerji maliyetleri üretim maliyetinin önemli bir kalemini oluşturmaktadır.\n\n";
+  t+="Bu proje kapsamında "+(d.tut>0?"yaklaşık "+mn(d.tut)+" milyon TL tutarında ":"")+"bir "+y+" yatırımı planlanmaktadır. ";
+  if(s)t+="Ön hesaplara göre yatırım, yıllık "+fmt(s.kwh[0])+"–"+fmt(s.kwh[1])+" kWh enerji tasarrufu ve "+mn(s.co[0])+"–"+mn(s.co[1])+" ton CO₂ emisyon azaltımı sağlayacaktır. Bu, yıllık "+fmt(s.tl[0])+"–"+fmt(s.tl[1])+" TL tutarında maliyet düşüşüne karşılık gelmektedir.\n\n";
+  else t+="Yatırımın enerji ve emisyon etkisi, teknik etüt sonrasında hesaplanacaktır.\n\n";
+  t+="PROJENİN AMACI\n\nProjenin amacı işletmenin enerji yoğunluğunu ve karbon ayak izini azaltmak, enerji fiyatlarındaki dalgalanmalara karşı maliyet dayanıklılığını artırmak";
+  if(d.mus==="ab")t+=" ve AB pazarındaki müşterilerin artan karbon verisi taleplerine uyum sağlamaktır.";
+  else if(d.mus==="oem")t+=" ve ana sanayi müşterilerinin tedarik zincirindeki sürdürülebilirlik beklentilerine uyum sağlamaktır.";
+  else t+=".";
+  t+="\n\nÇEVRESEL ETKİ\n\nYatırımın çevresel etkisi, yatırım sonrası 12 aylık enerji tüketim verisiyle ölçülecek ve raporlanacaktır.\n\n[Uzman notu: Tasarruf oranları örnek varsayımlardır; dosya teslim edilmeden önce teknik etüt ve gerçek fatura verisiyle güncellenecektir.]";
+  return t}
+
+function render(d){
+  var L={ok:"Uygun görünüyor",mb:"Belki",no:"Uygun görünmüyor"};
+  $("#t1").innerHTML='<h3 class="sub">Uygun programlar</h3>'+programs(d).map(function(p){return '<div class="prog '+p.s+'"><div class="bar"></div><div><h4>'+p.ad+' <span class="tag '+p.s+'">'+L[p.s]+'</span></h4><p>'+p.n+'</p><p style="font-size:.85rem">'+p.f+'</p></div></div>'}).join("");
+  var s=saving(d);
+  $("#t2").innerHTML='<h3 class="sub">Tahmini tasarruf</h3>'+(s?'<p>Yıllık elektrik gideriniz yaklaşık <b>'+fmt(s.yil)+' TL</b>.</p><div class="save"><div class="m"><b>'+fmt(s.tl[0])+'–'+fmt(s.tl[1])+' TL</b><span>yıllık fatura tasarrufu</span></div><div class="m"><b>'+fmt(s.kwh[0])+'–'+fmt(s.kwh[1])+' kWh</b><span>yıllık enerji</span></div><div class="m"><b>'+mn(s.co[0])+'–'+mn(s.co[1])+' ton</b><span>yıllık CO₂ azalımı</span></div></div>'+(d.tut>0?'<p class="hint" style="font-size:.9rem">Destek ve kredi dışında tek başına geri ödeme süresi yaklaşık '+mn(d.tut*1e6/s.tl[1])+'–'+mn(d.tut*1e6/s.tl[0])+' yıl.</p>':''):'<p>Bu yatırım türü için tasarruf hesabı teknik etüt sonrası yapılır.</p>')+'<p class="notice">Örnek varsayımlar: elektrik birim fiyatı '+PRICE+' TL/kWh, emisyon katsayısı '+EF+' kg CO₂/kWh, tasarruf oranları GES %20–40, verimlilik %10–25, makine %5–15. Pilot dosyada gerçek veriyle güncellenecek.</p>';
+  var l=docs(d),f=checks(d);
+  $("#t3").innerHTML='<h3 class="sub">Otomatik kontroller</h3>'+(f.length?f.map(function(x){return '<div class="flag"><b>!</b><span>'+x+'</span></div>'}).join(""):'<p>Girilen bilgilerde tutarsızlık bulunmadı.</p>')+'<h3 class="sub">Belge listesi</h3>'+l.map(function(x){return '<label class="ck"><input type="checkbox"><span>'+x+'</span></label>'}).join("")+'<p id="dsum" style="font-weight:600"></p>';
+  var up=function(){var c=document.querySelectorAll("#t3 input:checked").length;$("#dsum").textContent=c+" / "+l.length+" belge hazır, "+(l.length-c)+" eksik."};
+  document.querySelectorAll("#t3 input").forEach(function(i){i.addEventListener("change",up)});up();
+  $("#taslak").value=draft(d);
+}
+function tab(id){document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id?"true":"false")});document.querySelectorAll(".tp").forEach(function(p){p.classList.toggle("hide",p.id!==id)})}
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.t)})});
+$("#go").addEventListener("click",function(){var d=read();if(!(d.cal>0)||!(d.fat>0)){$("#err").textContent="Çalışan sayısını ve aylık elektrik faturasını girin.";return}$("#err").textContent="";render(d);tab("t1");$("#res").classList.remove("hide");$("#res").scrollIntoView({block:"start"})});
+$("#ornek").addEventListener("click",function(){$("#firma").value="Yılmaz Metal";$("#sektor").value="metal";$("#calisan").value=40;$("#fatura").value=350000;$("#yat").value="ges";$("#tutar").value=4;$("#musteri").value="oem";$("#borc").value="yok";$("#teklif").value=4.8;var t=new Date();t.setMonth(t.getMonth()-14);$("#fattarih").value=t.toISOString().slice(0,7);$("#err").textContent=""});
+$("#degis").addEventListener("click",function(){$("#formSec").scrollIntoView({block:"start"})});
+$("#kopya").addEventListener("click",function(){var ta=$("#taslak");ta.select();try{navigator.clipboard.writeText(ta.value).then(function(){$("#kopyaok").textContent="Kopyalandı."})}catch(e){document.execCommand("copy");$("#kopyaok").textContent="Kopyalandı."}});
+})();
+</script>
+</body>
+</html>
